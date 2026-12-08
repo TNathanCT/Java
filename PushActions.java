@@ -1,4 +1,8 @@
+// PushActions.java
+// Builds and shows a notification with buttons from a data-only push.
+// Background button taps are sent to the backend by PushActionReceiver.
 
+package com.playbrush.pushactions;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -25,7 +29,7 @@ public final class PushActions {
     static final String EXTRA_REF = "notification_ref";
     static final String EXTRA_ACTION = "push_action";      // Button ID. Missing = notification body tapped.
     static final String EXTRA_DEEP_LINK = "deep_link";
-
+    //this is the equivalent of a const
     // Android 8+ needs every notification to belong to a "channel".
     static final String CHANNEL_ID = "push_actions";
     static final String CHANNEL_NAME = "Reminders";        // Shown in the phone's notification settings.
@@ -96,7 +100,7 @@ public final class PushActions {
             for (int i = 0; i < actions.length() && i < 3; i++) {
                 JSONObject action = actions.getJSONObject(i);
                 String id = action.optString("id", action.optString("action", ""));
-                String label = action.optString("label", action.optString("title", id));
+                String label = action.optString("label", action.optString("title", id));// in this instance, the notification is built by the backend
                 boolean opensApp = action.optBoolean("opens_app", false);
                 if (id.isEmpty())
                     continue;
